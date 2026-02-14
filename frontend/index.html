@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hinglish Audio Processor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎙️ Hinglish Audio Processor</h1>
+            <p class="subtitle">AI-powered code-switch detection, emotion analysis & Hindi localization</p>
+        </header>
+
+        <!-- Settings Bar -->
+        <section class="settings-bar">
+            <div class="setting-item">
+                <label for="modelSelect">🤖 Model:</label>
+                <select id="modelSelect">
+                    <option value="gemini-2.0-flash-001">Gemini 2.0 Flash</option>
+                    <option value="gemini-1.5-flash-001">Gemini 1.5 Flash</option>
+                    <option value="gemini-1.5-pro-001">Gemini 1.5 Pro</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>📊 Cache:</label>
+                <span id="cacheStatus" class="cache-status">Empty</span>
+                <button id="clearCacheBtn" class="small-btn" title="Clear cache">🗑️</button>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📁</div>
+                <h3>Upload Hinglish Audio</h3>
+                <p>Drag and drop or click to select</p>
+                <p class="file-types">Supports: MP3, WAV, M4A, OGG, WebM, FLAC</p>
+                <input type="file" id="audioInput" accept="audio/*" hidden>
+                <button class="upload-btn" id="selectFileBtn">Select File</button>
+            </div>
+
+            <!-- Selected File Info -->
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-details">
+                    <span class="file-icon">🎵</span>
+                    <div class="file-meta">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                    </div>
+                    <button class="remove-btn" id="removeFileBtn">✕</button>
+                </div>
+                <button class="process-btn" id="processBtn">🚀 Process Audio</button>
+            </div>
+
+            <!-- Processing Status -->
+            <div class="processing-status" id="processingStatus" style="display: none;">
+                <div class="spinner"></div>
+                <p id="processingText">Processing your audio...</p>
+                <div class="processing-steps">
+                    <span class="step" id="step1">📝 Transcribe</span>
+                    <span class="step" id="step2">😊 Emotions</span>
+                    <span class="step" id="step3">🇮🇳 Localize</span>
+                    <span class="step" id="step4">💡 Explain</span>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span class="error-text" id="errorText"></span>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>Processing Results</h2>
+                <div class="results-meta" id="fileSummary"></div>
+            </div>
+            
+            <!-- Audio Player -->
+            <div class="audio-player-section">
+                <audio id="audioPlayer" controls></audio>
+                <div class="playback-info">
+                    <span id="currentSegmentInfo">▶️ Click play to hear audio with live transcript highlighting</span>
+                </div>
+            </div>
+
+            <!-- WHY THIS IS HARD - Caption -->
+            <div class="difficulty-caption">
+                <span class="difficulty-icon">🧠</span>
+                <span class="difficulty-text">
+                    <strong>What the AI just did:</strong> Detected code-switching, slang, emotion, and localized meaning —
+                    <em>directly from raw audio</em> (not text). Watch the transcript highlight in sync as you play.
+                </span>
+            </div>
+            
+            <!-- Legend -->
+            <div class="legend">
+                <span class="legend-title">Code-Switch Detection:</span>
+                <span class="legend-item"><span class="hindi-word">Hindi</span></span>
+                <span class="legend-item"><span class="english-word">English</span></span>
+                <span class="legend-item"><span class="mixed-word">Names/Acronyms</span></span>
+            </div>
+
+            <div class="results-grid">
+                <!-- Transcript Box -->
+                <div class="result-box transcript-box">
+                    <div class="box-header">
+                        <div class="box-title">
+                            <h3>📝 Transcript</h3>
+                            <span class="box-subtitle">Code-switched Hinglish</span>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="toggle-btn active" data-view="original" id="viewOriginal">Original</button>
+                            <button class="toggle-btn" data-view="hindi" id="viewHindi">Hindi</button>
+                        </div>
+                    </div>
+                    <div class="box-content" id="transcriptContent">
+                        <!-- Transcript segments will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Emotion Tags Box -->
+                <div class="result-box emotion-box">
+                    <div class="box-header">
+                        <h3>😊 Emotion Analysis</h3>
+                        <span class="box-subtitle">Detected emotions per segment</span>
+                    </div>
+                    <div class="box-content" id="emotionContent">
+                        <!-- Emotion tags will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Explanations Box (Full Width) -->
+                <div class="result-box explanations-box full-width">
+                    <div class="box-header">
+                        <h3>💡 Cultural & Slang Explanations</h3>
+                        <span class="box-subtitle">Terms explained for non-native speakers</span>
+                    </div>
+                    <div class="box-content explanations-grid" id="explanationsContent">
+                        <!-- Explanations will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button class="secondary-btn" id="processAnotherBtn">🔄 Process Another File</button>
+                <button class="secondary-btn" id="exportBtn">📥 Export JSON</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Hinglish Processor v1.0 • Powered by Gemini AI</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

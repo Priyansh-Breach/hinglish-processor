@@ -1,0 +1,73 @@
+# ===== Secrets & Credentials =====
+.env
+*.env
+.env.*
+service.json
+service-account.json
+*-credentials.json
+*-key.json
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+.eggs/
+*.egg-info/
+*.egg
+dist/
+build/
+*.manifest
+*.spec
+
+# ===== Uploads & Audio Files =====
+uploads/
+temp/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.webm
+*.flac
+*.aac
+
+# ===== IDE & Editors =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+
+# ===== OS Generated =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===== Logs & Databases =====
+*.log
+*.sqlite
+*.db
+
+# ===== Testing & Coverage =====
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# ===== Misc =====
+*.bak
+*.tmp
+*.temp
