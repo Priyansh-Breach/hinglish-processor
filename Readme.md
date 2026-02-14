@@ -1,6 +1,3 @@
-Here's the complete `README.md`:
-
-```markdown
 # 🎙️ Hinglish Audio Processor
 
 An AI-powered web application that processes spoken Hinglish (Hindi-English code-switched) audio and provides:
